@@ -17,16 +17,21 @@ jobs:
           brew update
           brew install xcodegen ldid-procursus || brew install xcodegen ldid
 
+      - name: Unzip source
+        run: |
+          unzip -q BatteryLogger-src.zip -d src
+          ls -la src/BatteryLogger
+
       - name: Build .tipa
         run: |
-          chmod +x Scripts/build_tipa.sh
-          bash Scripts/build_tipa.sh
+          chmod +x src/BatteryLogger/Scripts/build_tipa.sh
+          bash src/BatteryLogger/Scripts/build_tipa.sh
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: BatteryLogger-tipa
           path: |
-            build/BatteryLogger.tipa
-            build/BatteryLogger.ipa
+            src/BatteryLogger/build/BatteryLogger.tipa
+            src/BatteryLogger/build/BatteryLogger.ipa
           if-no-files-found: error
