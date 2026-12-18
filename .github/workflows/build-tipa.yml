@@ -1,0 +1,32 @@
+name: build-tipa
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install xcodegen + ldid
+        run: |
+          brew update
+          brew install xcodegen ldid-procursus || brew install xcodegen ldid
+
+      - name: Build .tipa
+        run: |
+          chmod +x Scripts/build_tipa.sh
+          bash Scripts/build_tipa.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BatteryLogger-tipa
+          path: |
+            build/BatteryLogger.tipa
+            build/BatteryLogger.ipa
+          if-no-files-found: error
